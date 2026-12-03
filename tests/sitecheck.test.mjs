@@ -49,7 +49,7 @@ test('body limit fails closed',async()=>{
   assert.equal(r.passed,false);assert.ok(r.routes[0].failures.includes('BODY_LIMIT'));
 });
 test('cross-origin routes, duplicate paths and empty checks rejected',()=>{
-  for(const route of [{path:'//example.invalid',contains:['x']},{path:'/\\example.invalid',contains:['x']},{path:'/'}])
+  for(const route of [{path:'//example.invalid',contains:['x']},{path:'/\\example.invalid',contains:['x']},{path:'/'},{path:'/',absent:['old release']}])
     assert.throws(()=>validate(spec(route)));
   assert.throws(()=>validate({origin,routes:[{path:'/',contains:['x']},{path:'/a/..',contains:['x']}]}));
 });

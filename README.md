@@ -11,7 +11,7 @@ npm test
 node sitecheck.mjs examples/contract.json
 ```
 
-For an agent: create a separate contract JSON before deployment, with the intended origin, relative routes, and concrete content requirements. Each route requires literal text assertions (contains/absent) and/or a SHA-256 digest of the expected response bytes. Optional contentType checks the media type. After an independently authorized deployment, run the checker and require exit code 0 and passed:true. Exit 1 means verification failed; exit 2 means an invalid or unreadable contract. Do not weaken checks to obtain a pass.
+For an agent: create a separate contract JSON before deployment, with the intended origin, relative routes, and concrete content requirements. Each route requires a positive literal text assertion (contains) or a SHA-256 digest of the expected response bytes. Optional absent assertions reject old content; optional contentType checks the media type. Absence alone is not release evidence. After an independently authorized deployment, run the checker and require exit code 0 and passed:true. Exit 1 means verification failed; exit 2 means an invalid or unreadable contract. Do not weaken checks to obtain a pass.
 
 The checker performs bounded, read-only HTTP GET requests, rejects redirects and non-200 responses, limits response bodies to 8 MiB, and records the contract digest, per-route status, body digest and failure reasons. A matching digest gives stronger evidence than a text marker alone. It does not store response bodies or expected text in the receipt. Keep contracts and receipts private if they identify sensitive routes.
 

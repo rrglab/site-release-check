@@ -26,8 +26,8 @@ export function validate(spec) {
     for (const values of [contains, absent])
       if (!Array.isArray(values) || values.some(v => typeof v !== 'string' || !v.length))
         throw Error('INVALID_CONTENT_CHECK');
-    if (r.sha256 !== undefined && !/^[a-f0-9]{64}$/.test(r.sha256)) throw Error('INVALID_DIGEST');
-    if (!contains.length && !absent.length && !r.sha256) throw Error('CONTENT_EVIDENCE_REQUIRED');
+    if (r.sha256 !== undefined && (typeof r.sha256 !== 'string' || !/^[a-f0-9]{64}$/.test(r.sha256))) throw Error('INVALID_DIGEST');
+    if (!contains.length && !r.sha256) throw Error('CONTENT_EVIDENCE_REQUIRED');
     if (r.contentType !== undefined && (typeof r.contentType !== 'string' || !r.contentType.trim()))
       throw Error('INVALID_CONTENT_TYPE');
     return {path:r.path, url:url.href, contains:[...contains], absent:[...absent],
