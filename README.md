@@ -1,0 +1,20 @@
+# Site Release Check
+
+Verify that the **expected version actually reached a website**, not just that a deployment command succeeded. A provider-neutral adaptation of REHT Research Group's production readback checks.
+
+Requires Node.js 18+. No dependencies, installation scripts, hosting credentials, or deploy integration.
+
+```sh
+git clone https://github.com/rrglab/site-release-check.git
+cd site-release-check
+npm test
+node sitecheck.mjs examples/contract.json
+```
+
+For an agent: create a separate contract JSON before deployment, with the intended origin, relative routes, and concrete content requirements. Each route requires literal text assertions (contains/absent) and/or a SHA-256 digest of the expected response bytes. Optional contentType checks the media type. After an independently authorized deployment, run the checker and require exit code 0 and passed:true. Exit 1 means verification failed; exit 2 means an invalid or unreadable contract. Do not weaken checks to obtain a pass.
+
+The checker performs bounded, read-only HTTP GET requests, rejects redirects and non-200 responses, limits response bodies to 8 MiB, and records the contract digest, per-route status, body digest and failure reasons. A matching digest gives stronger evidence than a text marker alone. It does not store response bodies or expected text in the receipt. Keep contracts and receipts private if they identify sensitive routes.
+
+Use only trusted contracts for sites you are authorized to query. This is not an SSRF sandbox; do not expose it as a public service that accepts arbitrary URLs. HTTP readback is not proof of a deployment's provenance, browser behavior, authorization or customer value. No DNS, production deployment, hosting creation or provider-specific configuration is performed.
+
+Apache-2.0.

@@ -1,0 +1,1 @@
+{"origin":"https://example.com","timeoutMs":10000,"routes":[{"path":"/","contains":["Example Domain"],"contentType":"text/html"}]}
