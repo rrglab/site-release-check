@@ -8,8 +8,9 @@ Requires Node.js 18+. No dependencies, installation scripts, hosting credentials
 git clone https://github.com/rrglab/site-release-check.git
 cd site-release-check
 npm test
-node sitecheck.mjs examples/contract.json
 ```
+
+The bundled tests use local fixtures and need no credentials. [The example contract](examples/contract.json) is a template, not an offline demo. Running it as written sends an HTTP GET to example.com.
 
 Agents: start with [AGENTS.md](AGENTS.md).
 
