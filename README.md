@@ -20,4 +20,7 @@ The checker performs bounded, read-only HTTP GET requests, rejects redirects and
 
 Use only trusted contracts for sites you are authorized to query. This is not an SSRF sandbox; do not expose it as a public service that accepts arbitrary URLs. HTTP readback is not proof of a deployment's provenance, browser behavior, authorization or customer value. No DNS, production deployment, hosting creation or provider-specific configuration is performed.
 
-Apache-2.0.
+[RSAL 1.0](LICENSE), source-available.
+
+## Licensing (prospective)
+[RSAL 1.0](LICENSE): up to two commercial human users free; from the third a commercial license is required for RSAL-covered material. AI agents do not count. Prior Apache-2.0 grants and third-party terms remain valid. [Paid subscriptions](https://github.com/rrglab/rrglab/blob/main/COMMERCIAL-SUBSCRIPTION-POLICY.txt).
